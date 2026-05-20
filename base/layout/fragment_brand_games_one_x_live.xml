@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/uikitBackground"
+    android:fitsSystemWindows="true">
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/mainContainer"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginBottom="-8dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/uikitBackgroundContent"
+            app:elevation="@dimen/elevation_0"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <include
+                android:id="@+id/headerContent"
+                layout="@layout/brand_games_one_x_live_widget_header_content" />
+
+            <org.xplatform.uikit_aggregator.aggregatorFilter.AggregatorFilter
+                android:id="@+id/categoriesChips"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="?attr/uikitBackground"
+                app:elevation="@dimen/elevation_0" />
+
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <FrameLayout
+            android:id="@+id/fmGames"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:clipChildren="false"
+            android:background="?attr/uikitBackground"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <org.xplatform.uikit_aggregator.aggregatorgamecardcollection.AggregatorGameCardCollection
+                android:id="@+id/rvGames"
+                style="@style/Widget.AggregatorGameCardCollection.BackgroundL.Vertical"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:overScrollMode="never"
+                android:paddingTop="@dimen/space_8"
+                android:paddingBottom="@dimen/space_90"
+                android:scrollbarStyle="outsideOverlay"
+                app:layout_constraintTop_toBottomOf="@id/appBar"
+                app:paging="true"
+                tools:itemCount="8"
+                tools:listitem="@layout/aggregator_game_card_item_background_l" />
+
+            <org.xplatform.uikit.components.lottie_empty.DSLottieEmptyContainer
+                android:id="@+id/lottieEmptyView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                tools:visibility="visible" />
+        </FrameLayout>
+
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

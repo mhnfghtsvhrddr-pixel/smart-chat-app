@@ -1,0 +1,121 @@
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <org.xplatform.uikit.components.navigation_bar.DsNavigationBar
+        android:id="@+id/navigationBarAggregator"
+        app:navigationBarStyle="title"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:showShadow="false"
+        app:title="@string/categories" />
+
+    <androidx.coordinatorlayout.widget.CoordinatorLayout
+        android:id="@+id/coordinatorLayout"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/navigationBarAggregator">
+
+        <com.google.android.material.appbar.AppBarLayout
+            android:id="@+id/appBarLayout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/static_transparent"
+            app:elevation="@dimen/elevation_0">
+
+            <com.google.android.material.appbar.CollapsingToolbarLayout
+                android:id="@+id/collapsingToolBar"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                app:layout_scrollFlags="scroll|exitUntilCollapsed|snap">
+
+                <org.xplatform.uikit.components.account_selection.DsAccountSelection
+                    android:id="@+id/accountSelection"
+                    style="@style/Widget.DSAccountSelection.Primary"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="top"
+                    android:layout_marginBottom="@dimen/size_8"
+                    android:elevation="@dimen/elevation_2"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@+id/toolbarAggregator"
+                    app:topUpButtonText="@string/top_up" />
+
+                <org.xplatform.uikit.components.authorization_buttons.DsAuthorizationButtons
+                    android:id="@+id/authButtonsView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginHorizontal="@dimen/space_12"
+                    android:layout_marginVertical="@dimen/space_8"
+                    android:visibility="gone"
+                    app:dsAuthorizationButtonLabel="@string/button_login"
+                    app:dsRegistrationButtonLabel="@string/registration"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toBottomOf="@id/toolbarAggregator" />
+
+            </com.google.android.material.appbar.CollapsingToolbarLayout>
+        </com.google.android.material.appbar.AppBarLayout>
+
+        <org.xplatform.uikit.components.separator.DsSeparator
+            android:id="@+id/dsSeparator"
+            style="@style/Widget.DSSeparator.Separator60"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+        <androidx.core.widget.NestedScrollView
+            android:id="@+id/content"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:layout_marginTop="@dimen/space_1"
+            android:overScrollMode="never"
+            app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+            <LinearLayout
+                android:id="@+id/llContent"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:orientation="vertical"
+                android:paddingBottom="@dimen/space_88">
+
+                <org.xplatform.uikit.components.banner_collection.DsBannerCollection
+                    android:id="@+id/bannerCollection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/space_8" />
+
+                <org.xplatform.uikit_aggregator.aggregatorCategory.AggregatorCategory
+                    android:id="@+id/aggregatorCategoryView"
+                    android:paddingHorizontal="@dimen/medium_horizontal_margin_dynamic"
+                    android:paddingTop="@dimen/space_8"
+                    android:paddingBottom="@dimen/space_8"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <org.xplatform.uikit_aggregator.aggregatorbannercollection.AggregatorBannerCollection
+                    android:id="@+id/vAggregatorBannerCollection"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <org.xplatform.uikit.components.lottie_empty.DSLottieEmptyContainer
+                    android:id="@+id/lottieEmptyView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="?attr/uikitStaticTransparent"
+                    android:visibility="gone"
+                    app:layout_constraintTop_toBottomOf="@+id/rvBanners" />
+
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+    </androidx.coordinatorlayout.widget.CoordinatorLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

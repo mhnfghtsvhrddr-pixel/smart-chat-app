@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:paddingBottom="@dimen/space_8"
+    android:paddingHorizontal="@dimen/space_16">
+
+    <TextView
+        android:id="@+id/tvTitle"
+        style="@style/TextStyle.Title.Bold.M.TextPrimary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:layout_marginTop="@dimen/space_24"
+        android:text="@string/daily_task_onboarding_title"
+        android:theme="?attr/uikitTheme"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvDescription"
+        style="@style/TextStyle.Headline.Regular.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_16"
+        android:text="@string/daily_task_onboarding_description"
+        android:theme="?attr/uikitTheme"
+        app:layout_constraintTop_toBottomOf="@id/tvTitle" />
+
+    <org.xplatform.uikit.components.buttons.DsButton
+        android:id="@+id/btnClose"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_24"
+        android:layout_marginEnd="@dimen/space_8"
+        app:dsButtonStyle="secondary"
+        app:dsButtonLabel="@string/close"
+        app:dsButtonType="label"
+        app:dsButtonSize="large"
+        android:theme="?attr/uikitTheme"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toStartOf="@id/btnAction"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvDescription" />
+
+    <org.xplatform.uikit.components.buttons.DsButton
+        android:id="@+id/btnAction"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:dsButtonStyle="primary"
+        app:dsButtonType="label"
+        app:dsButtonSize="large"
+        android:theme="?attr/uikitTheme"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnClose"
+        app:layout_constraintTop_toTopOf="@id/btnClose"
+        tools:dsButtonLabel="@string/daily_task_button_text_open_games" />
+</androidx.constraintlayout.widget.ConstraintLayout>

@@ -1,0 +1,195 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:layoutDirection="ltr">
+
+    <com.google.android.material.textview.MaterialTextView
+        android:id="@+id/tvTitle"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginHorizontal="@dimen/size_8"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.AppTheme.New.Subtitle1.Medium"
+        android:textColor="?attr/uikitTextPrimary"
+        android:textSize="@dimen/text_12"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Призовой фонд" />
+
+    <LinearLayout
+        android:id="@+id/llDigits"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/space_8"
+        android:gravity="center"
+        android:orientation="horizontal"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/tvTitle">
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvDayPrimary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_2"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            tools:text="1" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvDaySecondary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_2"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            tools:text="1" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvDayThird"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_4"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            android:visibility="gone"
+            tools:text="2"
+            tools:visibility="visible" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvDay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="@dimen/space_4"
+            android:text="@string/day_short"
+            android:textAllCaps="true"
+            android:textAppearance="?attr/textAppearanceBody1MediumNew"
+            android:textColor="?attr/uikitSecondary"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvHourPrimary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_2"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            tools:text="5" />
+
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvHourSecondary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_2"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            tools:text="3" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvDotsHour"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="@dimen/space_2"
+            android:text=":"
+            android:textAppearance="@style/TextAppearance.AppTheme.New.Subtitle1.Bold"
+            android:textColor="?attr/uikitSecondary"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvMinutesPrimary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_2"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            tools:text="3" />
+
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvMinutesSecondary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_2"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            tools:text="3" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvDotsMinutes"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_vertical"
+            android:layout_marginEnd="@dimen/space_2"
+            android:text=":"
+            android:textAppearance="@style/TextAppearance.AppTheme.New.Subtitle1.Bold"
+            android:textColor="?attr/uikitSecondary"
+            android:textSize="@dimen/text_16" />
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvSecondsPrimary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_2"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            tools:text="3" />
+
+
+        <com.google.android.material.textview.MaterialTextView
+            android:id="@+id/tvSecondsSecondary"
+            android:layout_width="0dp"
+            android:layout_height="@dimen/size_34"
+            android:layout_marginEnd="@dimen/space_2"
+            android:layout_weight="1"
+            android:background="@drawable/background_timer_digit"
+            android:gravity="center"
+            android:maxWidth="@dimen/size_32"
+            android:textColor="?attr/uikitBackground"
+            android:textSize="@dimen/text_20"
+            tools:text="3" />
+
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

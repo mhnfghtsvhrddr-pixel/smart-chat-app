@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<org.xplatform.ui_core.viewcomponents.motion.AppBarMotionLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/uikitBackgroundContent"
+    android:minHeight="?attr/actionBarSize"
+    app:layoutDescription="@xml/brand_games_collapsible_header_scene"
+    app:layout_scrollFlags="scroll|snap|exitUntilCollapsed"
+    tools:showIn="@layout/fragment_brand_games_picture">
+
+    <ImageView
+        android:id="@+id/ivBackground"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:adjustViewBounds="false"
+        android:contentDescription="@null"
+        android:foreground="@drawable/brand_games_toolbar_gradient_60"
+        android:scaleType="centerCrop"
+        tools:srcCompat="@drawable/ic_tournament_banner" />
+
+    <TextView
+        android:id="@+id/tvTitleEnd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="3"
+        android:paddingStart="@dimen/space_8"
+        android:paddingEnd="@dimen/space_8"
+        android:textAppearance="@style/TextAppearance.Title.Medium.M"
+        android:textColor="?uikitSecondary"
+        app:autoSizeMaxTextSize="@dimen/text_20"
+        app:autoSizeMinTextSize="@dimen/text_12"
+        app:autoSizeStepGranularity="1sp"
+        app:autoSizeTextType="uniform" />
+
+    <TextView
+        android:id="@+id/tvTitleStart"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="bottom"
+        android:maxLines="1"
+        android:textAppearance="@style/TextAppearance.Title.Bold.2XL"
+        android:textColor="@color/static_white"
+        android:textDirection="locale"
+        android:textSize="@dimen/text_36"
+        app:autoSizeMaxTextSize="@dimen/text_40"
+        app:autoSizeMinTextSize="@dimen/text_16"
+        app:autoSizeStepGranularity="4sp"
+        app:autoSizeTextType="uniform"
+        tools:text="League of Legend" />
+
+    <View
+        android:id="@+id/btnBackBackground"
+        android:layout_width="@dimen/icon_size_36"
+        android:layout_height="@dimen/icon_size_36"
+        android:background="@drawable/circle_preload_view_disable" />
+
+    <androidx.constraintlayout.utils.widget.ImageFilterButton
+        android:id="@+id/btnBack"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        app:altSrc="@drawable/ic_arrow_back_primary"
+        app:srcCompat="@drawable/ic_arrow_back"
+        tools:ignore="ContentDescription" />
+
+    <View
+        android:id="@+id/btnSearchBackground"
+        android:layout_width="@dimen/icon_size_36"
+        android:layout_height="@dimen/icon_size_36"
+        android:background="@drawable/circle_preload_view_disable" />
+
+    <androidx.constraintlayout.utils.widget.ImageFilterButton
+        android:id="@+id/btnSearch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        app:altSrc="@drawable/ic_glyph_search_secondary"
+        app:layout_constraintTop_toTopOf="@+id/btnBack"
+        app:srcCompat="@drawable/ic_glyph_search"
+        tools:ignore="ContentDescription" />
+
+    <View
+        android:id="@+id/btnInfoBackground"
+        android:layout_width="@dimen/icon_size_36"
+        android:layout_height="@dimen/icon_size_36"
+        android:background="@drawable/circle_preload_view_disable" />
+
+    <androidx.constraintlayout.utils.widget.ImageFilterButton
+        android:id="@+id/btnInfo"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@null"
+        app:altSrc="@drawable/glyph_info_circle_secondary"
+        app:srcCompat="@drawable/glyph_info_circle_primary"
+        tools:ignore="ContentDescription" />
+
+    <org.xplatform.uikit.components.account_selection.DsAccountSelection
+        android:id="@+id/accountSelection"
+        style="@style/Widget.DSAccountSelection.Primary"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_gravity="bottom"
+        android:visibility="gone"
+        app:colorsType="staticColors"
+        app:topUpButtonText="@string/top_up"
+        tools:visibility="visible" />
+
+    <org.xplatform.uikit.components.authorization_buttons.DsAuthorizationButtons
+        android:id="@+id/authButtonsGroup"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom"
+        app:dsAuthorizationButtonLabel="@string/button_login"
+        app:dsRegistrationButtonLabel="@string/registration" />
+
+</org.xplatform.ui_core.viewcomponents.motion.AppBarMotionLayout>
